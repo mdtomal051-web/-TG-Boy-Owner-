@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>™ TG Boy Owner➤ 亗 - Profit Calculator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Prevent text selection */
+    body, table, input, button, th, td {
+      user-select: none;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      -moz-user-select: none;
+      touch-action: manipulation;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #38bdf8, #f43f5e, #22c55e, #facc15, #a855f7);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientColor 15s ease infinite;
+    }
+
+    @keyframes gradientColor {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .calculator-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid #1e293b;
+      outline: none;
+      width: 140px;
+      text-align: center;
+      font-size: 16px;
+      background-color: #1e293b;
+      color: #ffffff;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 10px #0ea5e9;
+    }
+
+    button {
+      padding: 12px 25px;
+      border-radius: 8px;
+      border: none;
+      background-color: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+    }
+
+    button:hover { background-color: #0ea5e9; transform: scale(1.05); }
+    button:active { transform: scale(0.95); }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+    }
+
+    th, td {
+      border: 1px solid #334155;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    th { background-color: #0ea5e9; color: #0f172a; font-weight: bold; }
+    tr:nth-child(even) { background-color: #1e293b; }
+    tr:nth-child(odd) { background-color: #0f172a; }
+
+    td.step { color: #a855f7; font-weight: bold; }
+    td.bet { color: #ffffff; font-weight: bold; font-size: 16px; }
+    td.profit { color: #38bdf8; font-weight: bold; }
+    td.previousLoss { color: #facc15; }
+    td.netProfitPositive { color: #22c55e; font-weight: bold; text-shadow: 0 0 5px #22c55e; }
+
+    .clickEffect {
+      animation: flashNeon 0.4s ease;
+    }
+
+    @keyframes flashNeon {
+      0% { background-color: rgba(255,255,255,0.1); }
+      100% { background-color: transparent; }
+    }
+
+    .warning {
+      background-color: #ef4444 !important;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2><i class="fa-solid fa-calculator"></i> ™ TG Boy Owner➤ 亗</h2>
+
+  <div class="calculator-container">
+    <div class="input-group">
+      <input type="number" id="budget" placeholder="মোট বাজেট (৳)" min="1">
+      <input type="number" id="steps" placeholder="স্টেপ সংখ্যা" min="1">
+      <button onclick="calculate()">
+        <i class="fa-solid fa-play"></i> Calculate
+      </button>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="calcTable">
+        <thead>
+          <tr>
+            <th>Step</th>
+            <th>Bet (৳)</th>
+            <th>Return</th>
+            <th>Prev. Loss</th>
+            <th>Net Profit</th>
+          </tr>
+        </thead>
+        <tbody>
+          </tbody>
+      </table>
+    </div>
+  </div>
+
+  <audio id="clickSound" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+  <audio id="typingSound" src="https://www.soundjay.com/button/sounds/button-09.mp3"></audio>
+
+  <script>
+    const clickSound = document.getElementById("clickSound");
+    const typingSound = document.getElementById("typingSound");
+
+    function calculate() {
+      clickSound.play();
+
+      const totalBudget = parseFloat(document.getElementById("budget").value);
+      const stepsCount = parseInt(document.getElementById("steps").value);
+      const odds = 1.96;
+
+      if (isNaN(totalBudget) || isNaN(stepsCount) || stepsCount <= 0) {
+        alert("সঠিক বাজেট এবং স্টেপ সংখ্যা দিন।");
+        return;
+      }
+
+      const tbody = document.querySelector("#calcTable tbody");
+      tbody.innerHTML = "";
+
+      let currentTotalLoss = 0;
+      // প্রাথমিক বেট নির্ধারণের জন্য একটি ফ্যাক্টর (এটি বাজেট অনুযায়ী এডজাস্ট হবে)
+      let initialProfitTarget = totalBudget / (Math.pow(2.2, stepsCount)); 
+
+      for (let i = 1; i <= stepsCount; i++) {
+        // ফর্মুলা: (আগের লস + কাঙ্ক্ষিত লাভ) / (অডস - ১)
+        // এখানে প্রতি স্টেপে লাভ যেন বাড়ে তাই i দিয়ে গুণ করা হয়েছে
+        let nextBet = (currentTotalLoss + (initialProfitTarget)) / (odds - 1);
+        
+        // বেট রাউন্ড আপ করা (দশমিক মুক্ত রাখার জন্য)
+        nextBet = Math.ceil(nextBet);
+        
+        let totalReturn = nextBet * odds;
+        let netProfit = totalReturn - (currentTotalLoss + nextBet);
+
+        // বাজেট চেক
+        if ((currentTotalLoss + nextBet) > totalBudget) {
+          let row = tbody.insertRow();
+          let cell = row.insertCell(0);
+          cell.colSpan = 5;
+          cell.className = "warning";
+          cell.innerText = "আপনার বাজেট অনুযায়ী আর স্টেপ সম্ভব নয়!";
+          break;
+        }
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td class="step">${i}</td>
+          <td class="bet">${nextBet}</td>
+          <td class="profit">${totalReturn.toFixed(2)}</td>
+          <td class="previousLoss">${currentTotalLoss}</td>
+          <td class="netProfitPositive">${netProfit.toFixed(2)}</td>
+        `;
+        tbody.appendChild(row);
+
+        currentTotalLoss += nextBet;
+      }
+
+      // ক্লিক ইফেক্ট ফাংশন
+      document.querySelectorAll("#calcTable td").forEach(td => {
+        td.onclick = function() {
+          this.classList.add("clickEffect");
+          clickSound.currentTime = 0;
+          clickSound.play();
+          setTimeout(() => this.classList.remove("clickEffect"), 400);
+        };
+      });
+    }
+
+    document.querySelectorAll("input").forEach(input => {
+      input.onkeypress = () => {
+        typingSound.currentTime = 0;
+        typingSound.play();
+      };
+    });
+  </script>
+</body>
+</html>
